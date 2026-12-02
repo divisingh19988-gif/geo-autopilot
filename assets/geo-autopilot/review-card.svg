@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-labelledby="t d">
+  <title id="t">geo-autopilot draft review card (design illustration)</title>
+  <desc id="d">Design illustration of the planned review card. Left: the keyword and why it was picked, with research sources. Middle: quality gate results. Right: the draft, its publish slot, and approve, edit and reject buttons. All values are examples.</desc>
+  <rect width="1280" height="520" rx="16" fill="#0b1020"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="40" y="52" font-size="22" font-weight="700" fill="#f8fafc">Content queue: one draft waiting for you</text>
+    <rect x="1010" y="30" width="230" height="30" rx="15" fill="#3b2a12" stroke="#f59e0b"/>
+    <text x="1125" y="50" font-size="13" fill="#fcd34d" text-anchor="middle">design illustration, planned</text>
+
+    <!-- left: why this post -->
+    <rect x="40" y="80" width="380" height="400" rx="12" fill="#111a33" stroke="#334155"/>
+    <text x="60" y="112" font-size="12" font-weight="700" fill="#94a3b8">KEYWORD</text>
+    <text x="60" y="140" font-size="20" font-weight="700" fill="#f8fafc">best crm for freelancers</text>
+    <text x="60" y="178" font-size="12" font-weight="700" fill="#94a3b8">WHY IT WAS PICKED</text>
+    <text x="60" y="204" font-size="14" fill="#e2e8f0">Search Console: position 11, 1.2k views</text>
+    <text x="60" y="228" font-size="14" fill="#e2e8f0">ChatGPT and Perplexity cite 3 rivals,</text>
+    <text x="60" y="250" font-size="14" fill="#e2e8f0">not you</text>
+    <text x="60" y="274" font-size="14" fill="#e2e8f0">No page on your site covers it</text>
+    <text x="60" y="312" font-size="12" font-weight="700" fill="#94a3b8">RESEARCH SOURCES (6)</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#cbd5e1">
+      <text x="60" y="338">rival.example/best-crm</text>
+      <text x="60" y="360">reviews.example/crm-guide</text>
+      <text x="60" y="382">forum.example/thread/812</text>
+      <text x="60" y="404">stats.example/freelance-2026</text>
+      <text x="60" y="426" fill="#64748b">+2 more</text>
+    </g>
+    <text x="60" y="462" font-size="12" fill="#64748b">Cost so far: 0.21 USD (example)</text>
+
+    <!-- middle: quality gate -->
+    <rect x="440" y="80" width="380" height="400" rx="12" fill="#111a33" stroke="#a78bfa"/>
+    <text x="460" y="112" font-size="12" font-weight="700" fill="#a78bfa">QUALITY GATE</text>
+    <g font-size="14">
+      <circle cx="470" cy="145" r="9" fill="#14532d"/><text x="465" y="150" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="150" fill="#e2e8f0">Citations: 14 of 14 stats sourced</text>
+      <circle cx="470" cy="185" r="9" fill="#14532d"/><text x="465" y="190" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="190" fill="#e2e8f0">Links: 9 internal, 6 sources, 0 other</text>
+      <circle cx="470" cy="225" r="9" fill="#14532d"/><text x="465" y="230" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="230" fill="#e2e8f0">Copied text: 2% (limit 10%)</text>
+      <circle cx="470" cy="265" r="9" fill="#14532d"/><text x="465" y="270" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="270" fill="#e2e8f0">Structure: answer first, 7 questions</text>
+      <circle cx="470" cy="305" r="9" fill="#14532d"/><text x="465" y="310" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="310" fill="#e2e8f0">Schema: Article + FAQPage</text>
+      <circle cx="470" cy="345" r="9" fill="#14532d"/><text x="465" y="350" fill="#bbf7d0" font-size="12">✓</text>
+      <text x="490" y="350" fill="#e2e8f0">Not a duplicate of an existing page</text>
+      <circle cx="470" cy="385" r="9" fill="#78350f"/><text x="467" y="390" fill="#fcd34d" font-size="12">!</text>
+      <text x="490" y="390" fill="#fcd34d">Needs a featured image from you</text>
+    </g>
+    <text x="460" y="440" font-size="13" fill="#94a3b8">A failed check stops the draft before</text>
+    <text x="460" y="460" font-size="13" fill="#94a3b8">it reaches your CMS.</text>
+
+    <!-- right: the draft + decision -->
+    <rect x="840" y="80" width="400" height="400" rx="12" fill="#0f2a22" stroke="#34d399" stroke-width="2"/>
+    <text x="860" y="112" font-size="12" font-weight="700" fill="#34d399">DRAFT IN WORDPRESS</text>
+    <text x="860" y="142" font-size="17" font-weight="700" fill="#f8fafc">The best CRM for freelancers in 2026</text>
+    <rect x="860" y="160" width="360" height="10" rx="5" fill="#1f3d33"/>
+    <rect x="860" y="180" width="330" height="10" rx="5" fill="#1f3d33"/>
+    <rect x="860" y="200" width="345" height="10" rx="5" fill="#1f3d33"/>
+    <rect x="860" y="220" width="250" height="10" rx="5" fill="#1f3d33"/>
+    <text x="860" y="262" font-size="13" fill="#94a3b8">By Jane Doe  ·  1,850 words  ·  edits in WordPress are kept</text>
+    <text x="860" y="300" font-size="12" font-weight="700" fill="#94a3b8">PUBLISH SLOT</text>
+    <text x="860" y="324" font-size="15" fill="#e2e8f0">Thu 09:00, Europe/Berlin</text>
+
+    <rect x="860" y="356" width="112" height="40" rx="8" fill="#34d399"/>
+    <text x="916" y="381" font-size="15" font-weight="700" fill="#052e1f" text-anchor="middle">Approve</text>
+    <rect x="984" y="356" width="148" height="40" rx="8" fill="none" stroke="#64748b"/>
+    <text x="1058" y="381" font-size="15" fill="#e2e8f0" text-anchor="middle">Edit in CMS</text>
+    <rect x="1144" y="356" width="76" height="40" rx="8" fill="none" stroke="#7f1d1d"/>
+    <text x="1182" y="381" font-size="15" fill="#fca5a5" text-anchor="middle">Reject</text>
+    <text x="860" y="430" font-size="13" fill="#94a3b8">Approve only sets the schedule.</text>
+    <text x="860" y="450" font-size="13" fill="#94a3b8">It never overwrites what you edited.</text>
+  </g>
+</svg>

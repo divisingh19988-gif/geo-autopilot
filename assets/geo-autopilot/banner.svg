@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="t d">
+  <title id="t">geo-autopilot</title>
+  <desc id="d">SEO and GEO on autopilot, self-hosted. It researches, drafts and tracks; a human approves every post. Built on OpenSEO.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.15"/>
+      <stop offset="0.5" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+
+  <!-- autopilot orbit: the loop runs on its own, with one human checkpoint -->
+  <ellipse cx="800" cy="160" rx="86" ry="86" fill="none" stroke="url(#orbit)" stroke-width="3" stroke-dasharray="6 9"/>
+  <circle cx="800" cy="74" r="9" fill="#a78bfa"/>
+  <circle cx="886" cy="160" r="9" fill="#a78bfa"/>
+  <circle cx="714" cy="160" r="9" fill="#a78bfa"/>
+  <circle cx="800" cy="246" r="11" fill="#34d399"/>
+  <circle cx="800" cy="246" r="22" fill="none" stroke="#34d399" stroke-opacity="0.4" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">
+    <text x="800" y="58">research</text>
+    <text x="800" y="164" fill="#64748b">auto</text>
+    <text x="902" y="164" text-anchor="start">draft</text>
+    <text x="698" y="164" text-anchor="end">track</text>
+    <text x="800" y="286" fill="#34d399" font-weight="700">you approve</text>
+  </g>
+
+  <!-- an AI answer card where the brand is cited: the GEO goal -->
+  <line x1="880" y1="104" x2="944" y2="104" stroke="#334155" stroke-width="2"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#cbd5e1">
+    <rect x="944" y="56" width="300" height="128" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="960" y="82" fill="#a78bfa">AI answer  sources</text>
+    <text x="960" y="108">1  rival.example</text>
+    <text x="960" y="132" fill="#34d399">2  yourbrand.example  cited</text>
+    <text x="960" y="156">3  reviews.example</text>
+    <rect x="944" y="196" width="300" height="44" rx="10" fill="#0f172a" stroke="#334155"/>
+    <text x="960" y="224" fill="#cbd5e1">rank  "best x for y"  11 to 4</text>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="140" font-size="76" font-weight="800" fill="#f8fafc" letter-spacing="-2">geo<tspan fill="#a78bfa">-autopilot</tspan></text>
+    <text x="76" y="190" font-size="24" fill="#cbd5e1">SEO and GEO on autopilot, self-hosted.</text>
+    <text x="76" y="222" font-size="24" fill="#cbd5e1">Researches, drafts, tracks. You approve.</text>
+    <text x="76" y="268" font-size="15" fill="#64748b">Built on OpenSEO  ·  MIT  ·  bring your own DataForSEO key</text>
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460" role="img" aria-labelledby="t d">
+  <title id="t">geo-autopilot content loop</title>
+  <desc id="d">Six stages: pick a keyword, research it, draft, quality gate, human approval, publish and track. Tracking is inherited from OpenSEO; the other stages are planned for the first release.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="460" rx="16" fill="#0b1020"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="40" y="54" font-size="24" font-weight="700" fill="#f8fafc">From a keyword gap to a tracked, cited post</text>
+    <text x="40" y="82" font-size="15" fill="#94a3b8">Runs on the app's 5-minute scheduler inside Docker. Nothing goes live without step 5.</text>
+
+    <g font-size="14">
+      <!-- 1 Pick -->
+      <rect x="40" y="120" width="175" height="230" rx="12" fill="#111a33" stroke="#334155"/>
+      <text x="58" y="152" font-size="13" fill="#94a3b8" font-weight="700">1  PICK</text>
+      <text x="58" y="180" fill="#e2e8f0">Saved keywords</text>
+      <text x="58" y="202" fill="#e2e8f0">Search Console</text>
+      <text x="58" y="224" fill="#e2e8f0">page-2 terms</text>
+      <text x="58" y="246" fill="#e2e8f0">AI prompts where</text>
+      <text x="58" y="268" fill="#e2e8f0">you are not cited</text>
+      <text x="58" y="290" fill="#94a3b8">Skips covered topics</text>
+      <rect x="58" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
+      <text x="70" y="327" font-size="12" fill="#cbd5e1">planned</text>
+
+      <line x1="217" y1="235" x2="243" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 2 Research -->
+      <rect x="245" y="120" width="175" height="230" rx="12" fill="#111a33" stroke="#334155"/>
+      <text x="263" y="152" font-size="13" fill="#94a3b8" font-weight="700">2  RESEARCH</text>
+      <text x="263" y="180" fill="#e2e8f0">Live Google top 10</text>
+      <text x="263" y="202" fill="#e2e8f0">Read top pages</text>
+      <text x="263" y="224" fill="#e2e8f0">Sources AI engines</text>
+      <text x="263" y="246" fill="#e2e8f0">already cite</text>
+      <text x="263" y="268" fill="#e2e8f0">Your brand context</text>
+      <text x="263" y="290" fill="#94a3b8">Your DataForSEO key</text>
+      <rect x="263" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
+      <text x="275" y="327" font-size="12" fill="#cbd5e1">planned</text>
+
+      <line x1="422" y1="235" x2="448" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 3 Draft -->
+      <rect x="450" y="120" width="175" height="230" rx="12" fill="#111a33" stroke="#334155"/>
+      <text x="468" y="152" font-size="13" fill="#94a3b8" font-weight="700">3  DRAFT</text>
+      <text x="468" y="180" fill="#e2e8f0">Brief, then draft</text>
+      <text x="468" y="202" fill="#e2e8f0">Answer-first intro</text>
+      <text x="468" y="224" fill="#e2e8f0">Question headings</text>
+      <text x="468" y="246" fill="#e2e8f0">FAQ + facts table</text>
+      <text x="468" y="268" fill="#e2e8f0">Your voice, byline</text>
+      <text x="468" y="290" fill="#94a3b8">LLM via OpenRouter</text>
+      <rect x="468" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
+      <text x="480" y="327" font-size="12" fill="#cbd5e1">planned</text>
+
+      <line x1="627" y1="235" x2="653" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 4 Gate -->
+      <rect x="655" y="120" width="175" height="230" rx="12" fill="#111a33" stroke="#a78bfa"/>
+      <text x="673" y="152" font-size="13" fill="#a78bfa" font-weight="700">4  QUALITY GATE</text>
+      <text x="673" y="180" fill="#e2e8f0">Every stat cited</text>
+      <text x="673" y="202" fill="#e2e8f0">Links allowlisted</text>
+      <text x="673" y="224" fill="#e2e8f0">No copied passages</text>
+      <text x="673" y="246" fill="#e2e8f0">Structure + schema</text>
+      <text x="673" y="268" fill="#e2e8f0">No duplicate topics</text>
+      <text x="673" y="290" fill="#94a3b8">Fail: 1 retry, then stop</text>
+      <rect x="673" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
+      <text x="685" y="327" font-size="12" fill="#cbd5e1">planned</text>
+
+      <line x1="832" y1="235" x2="858" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 5 Approve: the human step -->
+      <rect x="860" y="120" width="175" height="230" rx="12" fill="#0f2a22" stroke="#34d399" stroke-width="2"/>
+      <text x="878" y="152" font-size="13" fill="#34d399" font-weight="700">5  YOU APPROVE</text>
+      <text x="878" y="180" fill="#e2e8f0">Lands as a CMS draft</text>
+      <text x="878" y="202" fill="#e2e8f0">Slack: draft ready</text>
+      <text x="878" y="224" fill="#e2e8f0">Edit in WordPress,</text>
+      <text x="878" y="246" fill="#e2e8f0">Ghost or Webflow</text>
+      <text x="878" y="268" fill="#e2e8f0">Approve or reject</text>
+      <text x="878" y="290" fill="#94a3b8">Owners and admins</text>
+      <rect x="878" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
+      <text x="890" y="327" font-size="12" fill="#cbd5e1">planned</text>
+
+      <line x1="1037" y1="235" x2="1063" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- 6 Publish + track -->
+      <rect x="1065" y="120" width="175" height="230" rx="12" fill="#111a33" stroke="#334155"/>
+      <text x="1083" y="152" font-size="13" fill="#94a3b8" font-weight="700">6  PUBLISH + TRACK</text>
+      <text x="1083" y="180" fill="#e2e8f0">Scheduled in CMS</text>
+      <text x="1083" y="202" fill="#e2e8f0">IndexNow ping</text>
+      <text x="1083" y="224" fill="#e2e8f0">Google rank tracking</text>
+      <text x="1083" y="246" fill="#e2e8f0">AI visibility:</text>
+      <text x="1083" y="268" fill="#e2e8f0">ChatGPT, Gemini,</text>
+      <text x="1083" y="290" fill="#e2e8f0">Perplexity, Claude</text>
+      <rect x="1083" y="310" width="138" height="24" rx="12" fill="#14532d"/>
+      <text x="1095" y="327" font-size="12" fill="#bbf7d0">tracking: inherited</text>
+
+      <!-- feedback loop -->
+      <path d="M1152 352 L1152 396 L128 396 L128 356" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+      <rect x="430" y="382" width="420" height="28" rx="14" fill="#0b1020"/>
+      <text x="640" y="401" font-size="14" fill="#cbd5e1" text-anchor="middle">Results and Slack alerts shape the next pick</text>
+    </g>
+
+    <text x="40" y="440" font-size="13" fill="#64748b">Green pill: running today (inherited from OpenSEO). Grey pill: planned for the first release. See docs/geo-autopilot/ROADMAP.md.</text>
+  </g>
+</svg>

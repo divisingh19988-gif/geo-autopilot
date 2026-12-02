@@ -3,6 +3,7 @@ import { AppError } from "@/server/lib/errors";
 import type { ErrorCode } from "@/shared/error-codes";
 import { DATAFORSEO_NOT_SET_UP_MESSAGE } from "@/shared/gateway-setup-messages";
 import { getDataforseoFetch } from "@/server/lib/provider-access";
+import { getOptionalEnvValue } from "@/server/lib/runtime-env";
 // No runtime cycle: envelope.ts imports only the DataforseoErrorClassifier
 // type from here.
 import {
@@ -12,6 +13,24 @@ import {
 } from "@/server/lib/dataforseo/envelope";
 
 const API_BASE = "https://api.dataforseo.com";
+// DATAFORSEO_BASE_URL may point every call at DataForSEO's free sandbox, which
+// validates requests like production and answers with canned data. Only
+// DataForSEO's own hosts are accepted, so a typo can't send the key elsewhere.
+const ALLOWED_BASE_URLS = new Set([API_BASE, "https://sandbox.dataforseo.com"]);
+
+async function defaultBaseUrl(): Promise<string> {
+  const configured = (await getOptionalEnvValue("DATAFORSEO_BASE_URL"))
+    ?.trim()
+    .replace(/\/+$/, "");
+  if (!configured) return API_BASE;
+  if (!ALLOWED_BASE_URLS.has(configured)) {
+    throw new AppError(
+      "DATAFORSEO_AUTH_FAILED",
+      `DATAFORSEO_BASE_URL must be ${[...ALLOWED_BASE_URLS].join(" or ")}.`,
+    );
+  }
+  return configured;
+}
 const MAX_DATAFORSEO_ERROR_PAYLOAD_LENGTH = 1600;
 // Safety ceiling on any live call (Lighthouse is the slowest, ~tens of seconds).
 const DATAFORSEO_REQUEST_TIMEOUT_MS = 60_000;
@@ -242,7 +261,7 @@ async function requestDataforseo<TTask extends DataforseoTaskLike>(
     options.classify,
     options.maxServerErrorRetries,
   );
-  const url = `${options.baseUrl ?? API_BASE}${path}`;
+  const url = `${options.baseUrl ?? (await defaultBaseUrl())}${path}`;
   const response = await doFetch(url, {
     method,
     headers: {
@@ -291,7 +310,7 @@ export function dataforseoPost<
  * gates its multi-MB body reads behind a parse lock in the audit worker, and
  * passes its own `signal` so the timeout can be cleared once headers arrive.
  */
-export function dataforseoPostResponse(
+export async function dataforseoPostResponse(
   path: string,
   tasks: unknown[],
   options: DataforseoRequestOptions & { signal?: AbortSignal } = {},
@@ -300,7 +319,7 @@ export function dataforseoPostResponse(
     options.classify,
     options.maxServerErrorRetries,
   );
-  return doFetch(`${API_BASE}${path}`, {
+  return doFetch(`${options.baseUrl ?? (await defaultBaseUrl())}${path}`, {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     body: JSON.stringify(tasks),

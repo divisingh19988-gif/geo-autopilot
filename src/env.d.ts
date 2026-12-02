@@ -115,6 +115,9 @@ declare namespace Cloudflare {
     DATAFORSEO_API_KEY: string;
     // Alternative to DATAFORSEO_API_KEY: buy DataForSEO calls through treg.to.
     TREG_API_TOKEN?: string;
+    // Optional: https://sandbox.dataforseo.com sends every call to DataForSEO's
+    // free sandbox (canned data, no charge). Only DataForSEO hosts are accepted.
+    DATAFORSEO_BASE_URL?: string;
     LOCAL_RANK_WORKFLOW: Workflow<
       Parameters<
         // oxlint-disable-next-line typescript-eslint/consistent-type-imports -- preserve ambient Env augmentation

@@ -1,5 +1,5 @@
 import { gzipSync } from "node:zlib";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/server/lib/runtime-env", () => ({
   // AUTH_MODE unset: the deployment holds the DataForSEO key.
@@ -8,6 +8,11 @@ vi.mock("@/server/lib/runtime-env", () => ({
 }));
 
 import { dataforseoPost } from "@/server/lib/dataforseo/core";
+import { getOptionalEnvValue } from "@/server/lib/runtime-env";
+
+beforeEach(() => {
+  vi.mocked(getOptionalEnvValue).mockImplementation(async () => undefined);
+});
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -109,5 +114,36 @@ describe("DataForSEO transport", () => {
       code: "UPSTREAM_UNAVAILABLE",
       name: "DataForSEOTimeoutError",
     });
+  });
+
+  it("sends calls to the sandbox when DATAFORSEO_BASE_URL names it", async () => {
+    vi.mocked(getOptionalEnvValue).mockImplementation(async (name) =>
+      name === "DATAFORSEO_BASE_URL"
+        ? "https://sandbox.dataforseo.com/"
+        : undefined,
+    );
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(Response.json({ status_code: 20000, tasks: [] }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await dataforseoPost("/v3/backlinks/summary/live", []);
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "https://sandbox.dataforseo.com/v3/backlinks/summary/live",
+    );
+  });
+
+  it("refuses a DATAFORSEO_BASE_URL outside DataForSEO, before sending the key", async () => {
+    vi.mocked(getOptionalEnvValue).mockImplementation(async (name) =>
+      name === "DATAFORSEO_BASE_URL" ? "https://evil.example.com" : undefined,
+    );
+    const fetchMock = vi.fn<typeof fetch>();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      dataforseoPost("/v3/backlinks/summary/live", []),
+    ).rejects.toMatchObject({ code: "DATAFORSEO_AUTH_FAILED" });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

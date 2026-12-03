@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   transition: vi.fn(),
   createDraft: vi.fn(),
   updateDraft: vi.fn(),
-  raise: vi.fn(),
+  raise: vi.fn<(input: { alerts: { type: string }[] }) => Promise<unknown>>(),
 }));
 
 vi.mock("../repositories/ContentRepository", () => ({

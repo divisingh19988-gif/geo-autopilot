@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { z } from "zod";
 import { buildJsonLd, costTracking, requireDraftingConfigured } from "./writer";
 
 const env = vi.hoisted(() => ({ values: {} as Record<string, string> }));
@@ -37,22 +38,30 @@ describe("model spend", () => {
   });
 });
 
+const graphSchema = z.object({
+  "@context": z.string(),
+  "@graph": z.array(z.object({ "@type": z.string() })),
+});
+
 describe("JSON-LD", () => {
   it("describes the article and its FAQ in one graph", () => {
-    const graph = JSON.parse(
-      buildJsonLd({
-        title: "T",
-        metaDescription: "D",
-        brandName: "Acme",
-        domain: "acme.example",
-        authorName: "Jane",
-        faq: [{ question: "Q?", answer: "A." }],
-      }),
+    const graph = graphSchema.parse(
+      JSON.parse(
+        buildJsonLd({
+          title: "T",
+          metaDescription: "D",
+          brandName: "Acme",
+          domain: "acme.example",
+          authorName: "Jane",
+          faq: [{ question: "Q?", answer: "A." }],
+        }),
+      ),
     );
 
     expect(graph["@context"]).toBe("https://schema.org");
-    expect(
-      graph["@graph"].map((node: { "@type": string }) => node["@type"]),
-    ).toEqual(["Article", "FAQPage"]);
+    expect(graph["@graph"].map((node) => node["@type"])).toEqual([
+      "Article",
+      "FAQPage",
+    ]);
   });
 });

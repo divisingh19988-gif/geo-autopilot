@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   insertEvent: vi.fn(),
   getChannel: vi.fn(),
   countSentSince: vi.fn(),
-  markEvents: vi.fn(),
+  markEvents: vi.fn<(ids: string[], result: object) => Promise<void>>(),
   disableChannel: vi.fn(),
   sendSlackMessage: vi.fn(),
 }));
@@ -20,8 +20,8 @@ vi.mock("../repositories/AlertRepository", () => ({
     disableChannel: mocks.disableChannel,
   },
 }));
-vi.mock("../slack", async (original) => ({
-  ...(await original<typeof import("../slack")>()),
+vi.mock(import("../slack"), async (importOriginal) => ({
+  ...(await importOriginal()),
   sendSlackMessage: mocks.sendSlackMessage,
 }));
 vi.mock("@/server/features/autopilot/secrets", () => ({
@@ -73,9 +73,9 @@ describe("raising alerts", () => {
     const result = await AlertService.raise({ ...scope, alerts: [draftReady] });
 
     expect(result).toEqual({ recorded: 1, sent: 1 });
-    expect(mocks.markEvents).toHaveBeenCalledWith(["draft_ready:i1"], {
-      sentAt: expect.any(String),
-    });
+    const [ids, marked] = mocks.markEvents.mock.calls[0] ?? [];
+    expect(ids).toEqual(["draft_ready:i1"]);
+    expect(marked).toHaveProperty("sentAt");
   });
 
   it("never sends the same change twice", async () => {

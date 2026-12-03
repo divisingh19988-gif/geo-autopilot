@@ -52,6 +52,17 @@ describe("WordPress adapter", () => {
     );
   });
 
+  it("falls back to the excerpt when the host blocks OPTIONS", async () => {
+    const fetchMock = mockFetch(
+      user(["administrator"], { edit_posts: true, publish_posts: true }),
+      { status: 405, body: { code: "rest_no_route" } },
+    );
+
+    const capabilities = await wordpress(fetchMock).verify();
+
+    expect(capabilities.supportsMeta).toBe(false);
+  });
+
   it("tells an author that schema markup will be removed", async () => {
     const fetchMock = mockFetch(
       user(["author"], { edit_posts: true, publish_posts: true }),

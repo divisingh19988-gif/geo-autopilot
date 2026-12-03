@@ -108,11 +108,18 @@ export function createWordPressAdapter(
         { retryable: false },
       );
     }
+    // Some hosts and security plugins block OPTIONS on the REST API. That only
+    // hides which SEO plugin is installed, so fall back to the excerpt.
     const options = await request("/posts", postsOptionsSchema, {
       method: "OPTIONS",
       notFound,
+    }).catch((error: unknown) => {
+      const status =
+        error instanceof CmsError ? error.details.status : undefined;
+      if (status === 403 || status === 404 || status === 405) return null;
+      throw error;
     });
-    const metaFields = options.schema?.properties?.meta?.properties ?? {};
+    const metaFields = options?.schema?.properties?.meta?.properties ?? {};
     const seoPlugin = META_KEYS.find(({ key }) => key in metaFields) ?? null;
     const supportsSchema = user.capabilities.unfiltered_html === true;
 

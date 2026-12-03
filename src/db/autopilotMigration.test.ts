@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
+import { sortBy } from "remeda";
 import { describe, expect, it } from "vitest";
 
 // geo-autopilot's migration may be renumbered after an upstream merge, so an
 // install that already applied it must be able to apply it again unchanged.
 const dir = "drizzle/sqlite";
-const files = readdirSync(dir)
-  .filter((name) => name.endsWith(".sql"))
-  .sort();
+const files = sortBy(
+  readdirSync(dir).filter((name) => name.endsWith(".sql")),
+  (name) => name,
+);
 const forkMigration = files.find((name) => name.endsWith("_geo_autopilot.sql"));
 
 function statements(name: string) {
@@ -19,7 +21,9 @@ function statements(name: string) {
 
 function tableNames(db: DatabaseSync) {
   return db
-    .prepare("SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name")
+    .prepare(
+      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
+    )
     .all()
     .map((row) => String(row.name));
 }

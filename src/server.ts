@@ -274,6 +274,7 @@ async function handleAppRequest(
 export { RankCheckWorkflow } from "./server/workflows/RankCheckWorkflow";
 export { AiVisibilityWorkflow } from "./server/workflows/AiVisibilityWorkflow";
 export { LocalRankWorkflow } from "./server/workflows/LocalRankWorkflow";
+export { ContentWorkflow } from "./server/workflows/ContentWorkflow";
 // Durable Object class for the SAM in-app agent (Agents SDK).
 export { SamChatAgent } from "./server/features/sam/SamChatAgent";
 
@@ -297,6 +298,14 @@ export default {
       if (await EveryAppTransferReceiver.isTransferRunning()) return;
     }
     if (controller.cron === MCP_OAUTH_PURGE_CRON) {
+      // geo-autopilot daily housekeeping (self-hosted installs only).
+      try {
+        const { runAutopilotDaily } =
+          await import("@/server/features/autopilot/services/autopilotTick");
+        await withPgClient(() => runAutopilotDaily());
+      } catch (err) {
+        console.error("[cron] Autopilot daily run failed:", err);
+      }
       const authMode = getAuthMode(env.AUTH_MODE);
       // Only the modes with their own accounts run the OAuth provider (and
       // have OAUTH_KV bound).
@@ -365,6 +374,12 @@ export default {
         await runScheduledAiVisibility();
       }),
       withPgClient(() => sendFirstAuditEmails()),
+      // geo-autopilot: content runs, CMS sync, and the scheduler heartbeat.
+      withPgClient(async () => {
+        const { runAutopilotTick } =
+          await import("@/server/features/autopilot/services/autopilotTick");
+        await runAutopilotTick();
+      }),
     ]);
     for (const result of checks)
       if (result.status === "rejected") throw result.reason;

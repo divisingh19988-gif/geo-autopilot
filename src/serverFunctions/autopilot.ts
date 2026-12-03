@@ -12,9 +12,39 @@ import {
   MAX_POSTS_PER_WEEK,
 } from "@/server/features/content/services/ContentAutopilotService";
 import { startContentRunNow } from "@/server/features/autopilot/services/autopilotTick";
+import { asAppError } from "@/server/lib/errors";
 import { requireProjectContext } from "@/serverFunctions/middleware";
 
 const projectScoped = z.object({ projectId: z.string().min(1) });
+
+const USER_FACING_CODES = new Set([
+  "VALIDATION_ERROR",
+  "FORBIDDEN",
+  "NOT_FOUND",
+]);
+
+/**
+ * Expected failures come back as values so their message reaches the page:
+ * the error middleware sends thrown errors to the browser as bare codes.
+ * These messages are written for the user and carry no internal detail.
+ */
+async function userFacing<T>(
+  run: () => Promise<T>,
+): Promise<{ ok: true; value: T } | { ok: false; error: string }> {
+  try {
+    return { ok: true, value: await run() };
+  } catch (error) {
+    const appError = asAppError(error);
+    if (
+      appError &&
+      USER_FACING_CODES.has(appError.code) &&
+      appError.message !== appError.code
+    ) {
+      return { ok: false, error: appError.message };
+    }
+    throw error;
+  }
+}
 const gateChecksSchema = z.array(
   z.object({
     id: z.string(),
@@ -88,27 +118,34 @@ export const saveAutopilotSettings = createServerFn({ method: "POST" })
       useAiPrompts: z.boolean().optional(),
     }),
   )
-  .handler(async ({ data, context }) => {
-    requireOrgPermission(context, MANAGE);
-    const { projectId: _projectId, ...settings } = data;
-    await ContentAutopilotService.saveSettings(
-      { projectId: context.projectId, organizationId: context.organizationId },
-      settings,
-    );
-    return { ok: true };
-  });
+  .handler(({ data, context }) =>
+    userFacing(async () => {
+      requireOrgPermission(context, MANAGE);
+      const { projectId: _projectId, ...settings } = data;
+      await ContentAutopilotService.saveSettings(
+        {
+          projectId: context.projectId,
+          organizationId: context.organizationId,
+        },
+        settings,
+      );
+      return { ok: true };
+    }),
+  );
 
 export const runAutopilotNow = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(projectScoped)
-  .handler(async ({ context }) => {
-    requireOrgPermission(context, MANAGE);
-    await startContentRunNow({
-      projectId: context.projectId,
-      organizationId: context.organizationId,
-    });
-    return { ok: true };
-  });
+  .handler(({ context }) =>
+    userFacing(async () => {
+      requireOrgPermission(context, MANAGE);
+      await startContentRunNow({
+        projectId: context.projectId,
+        organizationId: context.organizationId,
+      });
+      return { ok: true };
+    }),
+  );
 
 export const approveContentItem = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
@@ -118,16 +155,18 @@ export const approveContentItem = createServerFn({ method: "POST" })
       publishAt: z.string().datetime().optional(),
     }),
   )
-  .handler(async ({ data, context }) =>
-    ContentAutopilotService.approve(
-      {
-        projectId: context.projectId,
-        organizationId: context.organizationId,
-        userId: context.userId,
-        role: context.role,
-      },
-      data.itemId,
-      data.publishAt ? new Date(data.publishAt) : undefined,
+  .handler(({ data, context }) =>
+    userFacing(() =>
+      ContentAutopilotService.approve(
+        {
+          projectId: context.projectId,
+          organizationId: context.organizationId,
+          userId: context.userId,
+          role: context.role,
+        },
+        data.itemId,
+        data.publishAt ? new Date(data.publishAt) : undefined,
+      ),
     ),
   );
 
@@ -139,32 +178,36 @@ export const rejectContentItem = createServerFn({ method: "POST" })
       reason: z.string().max(500),
     }),
   )
-  .handler(async ({ data, context }) => {
-    await ContentAutopilotService.reject(
-      {
-        projectId: context.projectId,
-        organizationId: context.organizationId,
-        userId: context.userId,
-        role: context.role,
-      },
-      data.itemId,
-      data.reason,
-    );
-    return { ok: true };
-  });
+  .handler(({ data, context }) =>
+    userFacing(async () => {
+      await ContentAutopilotService.reject(
+        {
+          projectId: context.projectId,
+          organizationId: context.organizationId,
+          userId: context.userId,
+          role: context.role,
+        },
+        data.itemId,
+        data.reason,
+      );
+      return { ok: true };
+    }),
+  );
 
 export const connectCms = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(projectScoped.extend({ connection: cmsConnectInputSchema }))
-  .handler(async ({ data, context }) => {
-    requireOrgPermission(context, MANAGE);
-    return CmsService.connect({
-      projectId: context.projectId,
-      organizationId: context.organizationId,
-      userId: context.userId,
-      connection: data.connection,
-    });
-  });
+  .handler(({ data, context }) =>
+    userFacing(async () => {
+      requireOrgPermission(context, MANAGE);
+      return CmsService.connect({
+        projectId: context.projectId,
+        organizationId: context.organizationId,
+        userId: context.userId,
+        connection: data.connection,
+      });
+    }),
+  );
 
 export const reverifyCms = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
@@ -186,15 +229,17 @@ export const disconnectCms = createServerFn({ method: "POST" })
 export const saveSlackChannel = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)
   .validator(projectScoped.extend({ webhookUrl: z.string().min(1).max(500) }))
-  .handler(async ({ data, context }) => {
-    requireOrgPermission(context, MANAGE);
-    await AlertService.saveChannel({
-      projectId: context.projectId,
-      organizationId: context.organizationId,
-      slackWebhookUrl: data.webhookUrl,
-    });
-    return { ok: true };
-  });
+  .handler(({ data, context }) =>
+    userFacing(async () => {
+      requireOrgPermission(context, MANAGE);
+      await AlertService.saveChannel({
+        projectId: context.projectId,
+        organizationId: context.organizationId,
+        slackWebhookUrl: data.webhookUrl,
+      });
+      return { ok: true };
+    }),
+  );
 
 export const updateAlertSettings = createServerFn({ method: "POST" })
   .middleware(requireProjectContext)

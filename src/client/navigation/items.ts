@@ -1,4 +1,5 @@
 import {
+  AirplaneTiltIcon,
   BookmarkSimpleIcon,
   TerminalWindowIcon,
   BrainIcon,
@@ -24,6 +25,11 @@ const projectNavItems = [
     // Without exact matching, the index path is a prefix of every project
     // route and the Dashboard item would render active everywhere.
     activeOptions: { exact: true, includeSearch: false },
+  },
+  {
+    to: "/p/$projectId/autopilot" as const,
+    label: "Autopilot",
+    icon: AirplaneTiltIcon,
   },
   {
     to: "/p/$projectId/keywords" as const,
@@ -128,7 +134,7 @@ export function getProjectNavGroups(projectId: string) {
   return [
     {
       label: "Overview",
-      items: [byPath("/p/$projectId")],
+      items: [byPath("/p/$projectId"), byPath("/p/$projectId/autopilot")],
     },
     {
       label: "Research",

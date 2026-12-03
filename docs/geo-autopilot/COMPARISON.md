@@ -2,18 +2,18 @@
 
 geo-autopilot sits between an SEO data suite and an AI writer: it uses the data to decide what to write, writes it with sources, and tracks the result. Pick something else when you need what it doesn't do.
 
-|                                           | geo-autopilot        | OpenSEO                     | Semrush / Ahrefs | AI writing tools     |
-| ----------------------------------------- | -------------------- | --------------------------- | ---------------- | -------------------- |
-| Keyword, rank, backlink, audit data       | ✅ via DataForSEO    | ✅ via DataForSEO           | ✅ own databases | ❌                   |
-| AI answer visibility tracking             | ✅                   | ✅                          | paid add-on      | rarely               |
-| Decides what to write from your own gaps  | 📋 planned           | ❌                          | manual           | manual               |
-| Drafts into WordPress, Ghost, Webflow     | 📋 planned           | ❌                          | ❌               | ✅ usually WordPress |
-| Every statistic tied to a source it read  | 📋 planned           | ❌                          | ❌               | varies               |
-| Human approval before publishing          | 📋 planned, required | n/a                         | n/a              | optional             |
-| Tracks each post in Google and AI answers | 📋 planned           | manual                      | manual           | ❌                   |
-| MCP server for AI agents                  | ✅ 85 tools          | ✅ 85 tools                 | varies           | varies               |
-| Self-hosted, data stays with you          | ✅                   | ✅                          | ❌               | ❌                   |
-| Pricing                                   | pay per call         | pay per call or hosted plan | subscription     | subscription         |
+|                                           | geo-autopilot     | OpenSEO                     | Semrush / Ahrefs | AI writing tools     |
+| ----------------------------------------- | ----------------- | --------------------------- | ---------------- | -------------------- |
+| Keyword, rank, backlink, audit data       | ✅ via DataForSEO | ✅ via DataForSEO           | ✅ own databases | ❌                   |
+| AI answer visibility tracking             | ✅                | ✅                          | paid add-on      | rarely               |
+| Decides what to write from your own gaps  | ✅                | ❌                          | manual           | manual               |
+| Drafts into WordPress, Ghost, Webflow     | ✅                | ❌                          | ❌               | ✅ usually WordPress |
+| Every statistic tied to a source it read  | ✅                | ❌                          | ❌               | varies               |
+| Human approval before publishing          | ✅ required       | n/a                         | n/a              | optional             |
+| Tracks each post in Google and AI answers | ✅                | manual                      | manual           | ❌                   |
+| MCP server for AI agents                  | ✅ 85 tools       | ✅ 85 tools                 | varies           | varies               |
+| Self-hosted, data stays with you          | ✅                | ✅                          | ❌               | ❌                   |
+| Pricing                                   | pay per call      | pay per call or hosted plan | subscription     | subscription         |
 
 ## Versus OpenSEO
 

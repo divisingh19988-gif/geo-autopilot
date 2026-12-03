@@ -12,6 +12,10 @@ import { nextDraftRun } from "@/server/features/content/services/schedule";
 import { getOptionalEnvValue } from "@/server/lib/runtime-env";
 import { startWorkflow } from "@/server/lib/startWorkflow";
 import { AutopilotStateRepository } from "../repositories/AutopilotStateRepository";
+import { runBacklinkMonitors } from "./backlinkMonitor";
+import { checkDataforseoBalance } from "./balanceCheck";
+import { runScheduledAudits, watchAudits } from "./scheduledAudits";
+import { runWeeklyDigests } from "./weeklyDigest";
 
 function isTruthy(value: string | undefined) {
   return ["1", "true", "yes", "on"].includes(value?.trim().toLowerCase() ?? "");
@@ -100,11 +104,25 @@ export async function runAutopilotTick(now = new Date()) {
   if (!(await autopilotAllowed())) return;
   await startDueContentRuns(now);
   await ContentAutopilotService.syncCmsItems(now);
-  await watchForChanges(now);
+  // Each job is independent: one failing must not stop the others.
+  const jobs = await Promise.allSettled([
+    watchForChanges(now),
+    watchAudits(now),
+    runScheduledAudits(now),
+    runBacklinkMonitors(now),
+    runWeeklyDigests(now),
+  ]);
+  for (const job of jobs) {
+    if (job.status === "rejected")
+      console.error("[autopilot] job failed", job.reason);
+  }
 }
 
 /** Cron body, daily. */
 export async function runAutopilotDaily(now = new Date()) {
   if (!(await autopilotAllowed())) return;
   await AlertService.pruneOldEvents(now);
+  await checkDataforseoBalance(now).catch((error: unknown) =>
+    console.error("[autopilot] balance check failed", error),
+  );
 }

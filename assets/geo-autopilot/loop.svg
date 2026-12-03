@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 460" width="1280" height="460" role="img" aria-labelledby="t d">
   <title id="t">geo-autopilot content loop</title>
-  <desc id="d">Six stages: pick a keyword, research it, draft, quality gate, human approval, publish and track. Tracking is inherited from OpenSEO; the other stages are planned for the first release.</desc>
+  <desc id="d">Six stages: pick a keyword, research it, draft, quality gate, human approval, publish and track. Tracking is inherited from OpenSEO; the other stages are built by geo-autopilot.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0 0 L10 5 L0 10 z" fill="#64748b"/>
@@ -22,7 +22,7 @@
       <text x="58" y="268" fill="#e2e8f0">you are not cited</text>
       <text x="58" y="290" fill="#94a3b8">Skips covered topics</text>
       <rect x="58" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
-      <text x="70" y="327" font-size="12" fill="#cbd5e1">planned</text>
+      <text x="70" y="327" font-size="12" fill="#cbd5e1">built</text>
 
       <line x1="217" y1="235" x2="243" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 
@@ -36,7 +36,7 @@
       <text x="263" y="268" fill="#e2e8f0">Your brand context</text>
       <text x="263" y="290" fill="#94a3b8">Your DataForSEO key</text>
       <rect x="263" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
-      <text x="275" y="327" font-size="12" fill="#cbd5e1">planned</text>
+      <text x="275" y="327" font-size="12" fill="#cbd5e1">built</text>
 
       <line x1="422" y1="235" x2="448" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 
@@ -50,7 +50,7 @@
       <text x="468" y="268" fill="#e2e8f0">Your voice, byline</text>
       <text x="468" y="290" fill="#94a3b8">LLM via OpenRouter</text>
       <rect x="468" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
-      <text x="480" y="327" font-size="12" fill="#cbd5e1">planned</text>
+      <text x="480" y="327" font-size="12" fill="#cbd5e1">built</text>
 
       <line x1="627" y1="235" x2="653" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 
@@ -64,7 +64,7 @@
       <text x="673" y="268" fill="#e2e8f0">No duplicate topics</text>
       <text x="673" y="290" fill="#94a3b8">Fail: 1 retry, then stop</text>
       <rect x="673" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
-      <text x="685" y="327" font-size="12" fill="#cbd5e1">planned</text>
+      <text x="685" y="327" font-size="12" fill="#cbd5e1">built</text>
 
       <line x1="832" y1="235" x2="858" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 
@@ -78,7 +78,7 @@
       <text x="878" y="268" fill="#e2e8f0">Approve or reject</text>
       <text x="878" y="290" fill="#94a3b8">Owners and admins</text>
       <rect x="878" y="310" width="76" height="24" rx="12" fill="#1e293b"/>
-      <text x="890" y="327" font-size="12" fill="#cbd5e1">planned</text>
+      <text x="890" y="327" font-size="12" fill="#cbd5e1">built</text>
 
       <line x1="1037" y1="235" x2="1063" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
 
@@ -88,9 +88,9 @@
       <text x="1083" y="180" fill="#e2e8f0">Scheduled in CMS</text>
       <text x="1083" y="202" fill="#e2e8f0">IndexNow ping</text>
       <text x="1083" y="224" fill="#e2e8f0">Google rank tracking</text>
-      <text x="1083" y="246" fill="#e2e8f0">AI visibility:</text>
-      <text x="1083" y="268" fill="#e2e8f0">ChatGPT, Gemini,</text>
-      <text x="1083" y="290" fill="#e2e8f0">Perplexity, Claude</text>
+      <text x="1083" y="246" fill="#e2e8f0">AI visibility for</text>
+      <text x="1083" y="268" fill="#e2e8f0">tracked prompts:</text>
+      <text x="1083" y="290" fill="#e2e8f0">ChatGPT, Claude...</text>
       <rect x="1083" y="310" width="138" height="24" rx="12" fill="#14532d"/>
       <text x="1095" y="327" font-size="12" fill="#bbf7d0">tracking: inherited</text>
 
@@ -100,6 +100,6 @@
       <text x="640" y="401" font-size="14" fill="#cbd5e1" text-anchor="middle">Results and Slack alerts shape the next pick</text>
     </g>
 
-    <text x="40" y="440" font-size="13" fill="#64748b">Green pill: running today (inherited from OpenSEO). Grey pill: planned for the first release. See docs/geo-autopilot/ROADMAP.md.</text>
+    <text x="40" y="440" font-size="13" fill="#64748b">Green pill: inherited from OpenSEO. Grey pill: built by geo-autopilot. See docs/geo-autopilot/ROADMAP.md.</text>
   </g>
 </svg>

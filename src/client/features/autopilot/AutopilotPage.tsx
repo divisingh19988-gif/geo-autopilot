@@ -9,6 +9,7 @@ import { CmsSection } from "./CmsSection";
 import { autopilotOverviewOptions } from "./queries";
 import { RecentAlerts } from "./RecentAlerts";
 import { ReviewQueue } from "./ReviewQueue";
+import { SchedulesSection } from "./SchedulesSection";
 import { SettingsSection } from "./SettingsSection";
 import { SlackSection } from "./SlackSection";
 import { ReadinessSection, StatusSection } from "./StatusSection";
@@ -52,6 +53,10 @@ export function AutopilotPage({ projectId }: { projectId: string }) {
         <SettingsSection projectId={projectId} overview={overview} />
         <CmsSection projectId={projectId} overview={overview} />
         <SlackSection projectId={projectId} overview={overview} />
+        <SchedulesSection
+          projectId={projectId}
+          canManage={overview.canManage}
+        />
         <RecentAlerts events={overview.events} />
       </>
     );

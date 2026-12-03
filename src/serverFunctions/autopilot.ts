@@ -12,6 +12,7 @@ import {
   MAX_POSTS_PER_WEEK,
 } from "@/server/features/content/services/ContentAutopilotService";
 import { startContentRunNow } from "@/server/features/autopilot/services/autopilotTick";
+import { ScheduleSettingsService } from "@/server/features/autopilot/services/ScheduleSettingsService";
 import { asAppError } from "@/server/lib/errors";
 import { requireProjectContext } from "@/serverFunctions/middleware";
 
@@ -271,5 +272,42 @@ export const removeSlackChannel = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     requireOrgPermission(context, MANAGE);
     await AlertService.deleteChannel(context.projectId);
+    return { ok: true };
+  });
+
+export const getAutopilotSchedules = createServerFn({ method: "GET" })
+  .middleware(requireProjectContext)
+  .validator(projectScoped)
+  .handler(async ({ context }) =>
+    ScheduleSettingsService.getSchedules(context.projectId),
+  );
+
+export const saveAuditSchedule = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(
+    projectScoped.extend({
+      enabled: z.boolean(),
+      interval: z.enum(["weekly", "monthly"]).optional(),
+      maxPages: z.number().int().min(10).max(1000).optional(),
+    }),
+  )
+  .handler(async ({ data, context }) => {
+    requireOrgPermission(context, MANAGE);
+    await ScheduleSettingsService.setAuditSchedule(
+      { projectId: context.projectId, organizationId: context.organizationId },
+      data,
+    );
+    return { ok: true };
+  });
+
+export const saveBacklinkMonitoring = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(projectScoped.extend({ enabled: z.boolean() }))
+  .handler(async ({ data, context }) => {
+    requireOrgPermission(context, MANAGE);
+    await ScheduleSettingsService.setBacklinkMonitoring(
+      { projectId: context.projectId, organizationId: context.organizationId },
+      data,
+    );
     return { ok: true };
   });

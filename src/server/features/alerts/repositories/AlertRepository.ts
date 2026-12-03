@@ -59,6 +59,17 @@ async function upsertChannel(input: {
   return row;
 }
 
+/** Projects that asked for alerts, with their organization. */
+async function listEnabledChannels() {
+  return db
+    .select({
+      projectId: alertChannels.projectId,
+      organizationId: alertChannels.organizationId,
+    })
+    .from(alertChannels)
+    .where(eq(alertChannels.enabled, true));
+}
+
 async function updateSettings(projectId: string, settings: ChannelSettings) {
   await db
     .update(alertChannels)
@@ -147,6 +158,7 @@ async function pruneEventsBefore(before: string) {
 
 export const AlertRepository = {
   getChannel,
+  listEnabledChannels,
   upsertChannel,
   updateSettings,
   disableChannel,

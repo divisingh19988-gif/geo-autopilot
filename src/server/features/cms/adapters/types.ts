@@ -1,5 +1,3 @@
-export type CmsProvider = "wordpress" | "ghost" | "webflow";
-
 export type CmsCredentials =
   | { provider: "wordpress"; username: string; applicationPassword: string }
   // "id:secret", where the secret is hex.

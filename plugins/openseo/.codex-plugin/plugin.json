@@ -1,13 +1,13 @@
 {
-  "name": "openseo",
-  "version": "1.0.29",
-  "description": "Research keywords and competitors, audit sites, track rankings and AI visibility, and use connected Search Console data from your AI assistant.",
+  "name": "geo-autopilot",
+  "version": "1.1.0",
+  "description": "SEO and GEO on autopilot for your self-hosted geo-autopilot: keyword, rank, backlink, audit and AI visibility data, plus drafts written into your CMS that wait for your approval.",
   "author": {
-    "name": "OpenSEO",
-    "url": "https://openseo.so"
+    "name": "geo-autopilot",
+    "url": "https://github.com/divisingh19988-gif/geo-autopilot"
   },
-  "homepage": "https://openseo.so",
-  "repository": "https://github.com/every-app/open-seo",
+  "homepage": "https://github.com/divisingh19988-gif/geo-autopilot",
+  "repository": "https://github.com/divisingh19988-gif/geo-autopilot",
   "license": "MIT",
   "keywords": [
     "seo",
@@ -23,10 +23,10 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "OpenSEO",
-    "shortDescription": "SEO made simple.",
-    "longDescription": "Get found on Google and recommended by AI.\n\nWith the OpenSEO plugin, ChatGPT can use SEO data and your saved project context to give advice tailored to your business.\n\nResearch keywords, analyze competitors and backlinks, run technical site audits, and track AI visibility directly in ChatGPT.",
-    "developerName": "OpenSEO",
+    "displayName": "geo-autopilot",
+    "shortDescription": "SEO and GEO on autopilot, self-hosted.",
+    "longDescription": "Get found on Google and cited by AI.\n\nWith the geo-autopilot plugin, your agent uses SEO data from your own self-hosted geo-autopilot and your saved project context to give advice tailored to your business, and to review the drafts its content autopilot writes into your CMS.\n\nResearch keywords, analyze competitors and backlinks, run technical site audits, track AI visibility, and approve or reject drafts. Built on OpenSEO.",
+    "developerName": "geo-autopilot",
     "category": "Productivity",
     "capabilities": [
       "Keyword research",
@@ -34,9 +34,9 @@
       "Site audits",
       "Search Console"
     ],
-    "websiteURL": "https://openseo.so",
-    "privacyPolicyURL": "https://openseo.so/privacy",
-    "termsOfServiceURL": "https://openseo.so/terms-and-conditions",
+    "websiteURL": "https://github.com/divisingh19988-gif/geo-autopilot",
+    "privacyPolicyURL": "https://github.com/divisingh19988-gif/geo-autopilot/blob/main/docs/geo-autopilot/SAFETY.md",
+    "termsOfServiceURL": "https://github.com/divisingh19988-gif/geo-autopilot/blob/main/LICENSE",
     "defaultPrompt": [
       "Research keywords for my site and shortlist the best opportunities.",
       "Audit my site and give me a one-page report with a single next action.",
@@ -44,7 +44,7 @@
       "Suggest prompts to track in AI answers for my business and show me the cost.",
       "Which sources and competitors appear in my saved AI answers?"
     ],
-    "supportURL": "https://openseo.so/support",
+    "supportURL": "https://github.com/divisingh19988-gif/geo-autopilot/issues",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
   }

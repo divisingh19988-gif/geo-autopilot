@@ -14,8 +14,10 @@ const targetDir = join(repoRoot, "plugins/openseo/skills");
 const skills = [
   "ai-prompt-research",
   "ai-visibility-audit",
+  "autopilot-setup",
   "competitive-landscape",
   "competitor-analysis",
+  "content-review",
   "keyword-clustering",
   "keyword-research",
   "link-prospecting",

@@ -40,15 +40,9 @@ export const cmsConnections = pgTable(
     defaultAuthor: text("default_author"),
     defaultCategory: text("default_category"),
     // What the last verify found the connected account can accept.
-    supportsSchema: boolean("supports_schema")
-      .notNull()
-      .default(false),
-    supportsMeta: boolean("supports_meta")
-      .notNull()
-      .default(false),
-    supportsTables: boolean("supports_tables")
-      .notNull()
-      .default(true),
+    supportsSchema: boolean("supports_schema").notNull().default(false),
+    supportsMeta: boolean("supports_meta").notNull().default(false),
+    supportsTables: boolean("supports_tables").notNull().default(true),
     lastVerifiedAt: text("last_verified_at"),
     lastVerifyError: text("last_verify_error"),
     createdByUserId: text("created_by_user_id").notNull(),
@@ -77,29 +71,19 @@ export const alertChannels = pgTable(
     enabled: boolean("enabled").notNull().default(true),
     // Set when Slack says the webhook is gone; cleared by a new URL.
     disabledReason: text("disabled_reason"),
-    notifyContent: boolean("notify_content")
-      .notNull()
-      .default(true),
-    notifyHealth: boolean("notify_health")
-      .notNull()
-      .default(true),
-    notifyRank: boolean("notify_rank")
-      .notNull()
-      .default(true),
+    notifyContent: boolean("notify_content").notNull().default(true),
+    notifyHealth: boolean("notify_health").notNull().default(true),
+    notifyRank: boolean("notify_rank").notNull().default(true),
     notifyAi: boolean("notify_ai").notNull().default(true),
-    notifyBacklinks: boolean("notify_backlinks")
-      .notNull()
-      .default(true),
-    notifyAudit: boolean("notify_audit")
-      .notNull()
-      .default(true),
-    weeklyDigest: boolean("weekly_digest")
-      .notNull()
-      .default(true),
+    notifyBacklinks: boolean("notify_backlinks").notNull().default(true),
+    notifyAudit: boolean("notify_audit").notNull().default(true),
+    weeklyDigest: boolean("weekly_digest").notNull().default(true),
     rankDropThreshold: integer("rank_drop_threshold").notNull().default(5),
     rankMinVolume: integer("rank_min_volume").notNull().default(50),
     dailyCap: integer("daily_cap").notNull().default(20),
-    balanceThresholdUsd: doublePrecision("balance_threshold_usd").notNull().default(5),
+    balanceThresholdUsd: doublePrecision("balance_threshold_usd")
+      .notNull()
+      .default(5),
     lastDigestAt: text("last_digest_at"),
     createdAt: text("created_at").notNull().default(now),
     updatedAt: text("updated_at").notNull().default(now),
@@ -163,18 +147,14 @@ export const contentAutopilot = pgTable(
     postsPerWeek: integer("posts_per_week").notNull().default(2),
     timezone: text("timezone").notNull().default("UTC"),
     publishHour: integer("publish_hour").notNull().default(9),
-    monthlyBudgetUsd: doublePrecision("monthly_budget_usd").notNull().default(20),
+    monthlyBudgetUsd: doublePrecision("monthly_budget_usd")
+      .notNull()
+      .default(20),
     authorName: text("author_name"),
     authorBio: text("author_bio"),
-    useSavedKeywords: boolean("use_saved_keywords")
-      .notNull()
-      .default(true),
-    useSearchConsole: boolean("use_search_console")
-      .notNull()
-      .default(true),
-    useAiPrompts: boolean("use_ai_prompts")
-      .notNull()
-      .default(true),
+    useSavedKeywords: boolean("use_saved_keywords").notNull().default(true),
+    useSearchConsole: boolean("use_search_console").notNull().default(true),
+    useAiPrompts: boolean("use_ai_prompts").notNull().default(true),
     nextRunAt: text("next_run_at"),
     lastRunAt: text("last_run_at"),
     lastSkipReason: text("last_skip_reason"),
@@ -227,9 +207,7 @@ export const contentItems = pgTable(
     jsonLd: text("json_ld"),
     // The quality gate's last result, as shown on the review card.
     gateReport: text("gate_report"),
-    needsImage: boolean("needs_image")
-      .notNull()
-      .default(true),
+    needsImage: boolean("needs_image").notNull().default(true),
     attempts: integer("attempts").notNull().default(0),
     cmsPostId: text("cms_post_id"),
     cmsUrl: text("cms_url"),
@@ -248,10 +226,7 @@ export const contentItems = pgTable(
       table.projectId,
       table.normalizedKeyword,
     ),
-    index("content_items_project_status_idx").on(
-      table.projectId,
-      table.status,
-    ),
+    index("content_items_project_status_idx").on(table.projectId, table.status),
   ],
 );
 

@@ -248,10 +248,7 @@ export const contentItems = sqliteTable(
       table.projectId,
       table.normalizedKeyword,
     ),
-    index("content_items_project_status_idx").on(
-      table.projectId,
-      table.status,
-    ),
+    index("content_items_project_status_idx").on(table.projectId, table.status),
   ],
 );
 

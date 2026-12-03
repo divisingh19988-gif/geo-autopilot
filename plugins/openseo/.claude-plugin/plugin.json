@@ -1,16 +1,16 @@
 {
-  "name": "openseo",
-  "displayName": "OpenSEO",
-  "version": "1.0.29",
-  "description": "Research keywords and competitors, audit sites, track rankings and AI visibility, and use connected Search Console data from your AI assistant.",
+  "name": "geo-autopilot",
+  "displayName": "geo-autopilot",
+  "version": "1.1.0",
+  "description": "SEO and GEO on autopilot for your self-hosted geo-autopilot: keyword, rank, backlink, audit and AI visibility data, plus drafts written into your CMS that wait for your approval.",
   "author": {
-    "name": "OpenSEO",
-    "url": "https://openseo.so"
+    "name": "geo-autopilot",
+    "url": "https://github.com/divisingh19988-gif/geo-autopilot"
   },
-  "homepage": "https://openseo.so",
-  "privacyPolicyUrl": "https://openseo.so/privacy",
+  "homepage": "https://github.com/divisingh19988-gif/geo-autopilot",
+  "privacyPolicyUrl": "https://github.com/divisingh19988-gif/geo-autopilot/blob/main/docs/geo-autopilot/SAFETY.md",
   "icon": "./assets/icon.png",
-  "repository": "https://github.com/every-app/open-seo",
+  "repository": "https://github.com/divisingh19988-gif/geo-autopilot",
   "license": "MIT",
   "keywords": [
     "seo",

@@ -114,6 +114,10 @@ import {
   getCmsConnectionTool,
   setAlertChannelTool,
 } from "@/server/mcp/tools/autopilot-setup-tools";
+import {
+  setAuditScheduleTool,
+  setBacklinkMonitoringTool,
+} from "@/server/mcp/tools/autopilot-schedule-tools";
 import { setReportSharingTool } from "@/server/mcp/tools/report-sharing-tools";
 import {
   deleteReportTemplateTool,
@@ -369,6 +373,8 @@ export function registerOpenSeoTools(
   register(getCmsConnectionTool);
   register(setAlertChannelTool);
   register(getChangeFeedTool);
+  register(setAuditScheduleTool);
+  register(setBacklinkMonitoringTool);
 }
 
 export function createOpenSeoMcpServer(

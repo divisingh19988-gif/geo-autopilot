@@ -5,6 +5,7 @@ import {
   isHostedAuthMode,
 } from "@/lib/auth-mode";
 import { AlertService } from "@/server/features/alerts/services/AlertService";
+import { watchForChanges } from "@/server/features/alerts/services/changeWatch";
 import { ContentRepository } from "@/server/features/content/repositories/ContentRepository";
 import { ContentAutopilotService } from "@/server/features/content/services/ContentAutopilotService";
 import { nextDraftRun } from "@/server/features/content/services/schedule";
@@ -99,6 +100,7 @@ export async function runAutopilotTick(now = new Date()) {
   if (!(await autopilotAllowed())) return;
   await startDueContentRuns(now);
   await ContentAutopilotService.syncCmsItems(now);
+  await watchForChanges(now);
 }
 
 /** Cron body, daily. */

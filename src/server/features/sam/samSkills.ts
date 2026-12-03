@@ -54,6 +54,14 @@ function parseSkill(path: string, raw: string): SamSkill | null {
   if (frontmatter.name === "simple-issue-description") return null;
   // SAM has no report tools, so the report-writing skill has nothing to drive.
   if (frontmatter.name === "seo-report") return null;
+  // geo-autopilot: SAM has no autopilot tools (CMS, approvals, schedules);
+  // these skills run in MCP clients such as Claude Code.
+  if (
+    frontmatter.name.startsWith("autopilot-") ||
+    frontmatter.name === "content-review"
+  ) {
+    return null;
+  }
   return {
     name: frontmatter.name,
     description: frontmatter.description,

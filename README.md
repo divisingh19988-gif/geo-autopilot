@@ -3,10 +3,10 @@
 <p align="center">
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
 <a href="https://github.com/every-app/open-seo"><img alt="Built on OpenSEO v0.1.33" src="https://img.shields.io/badge/built%20on-OpenSEO%20v0.1.33-a78bfa"></a>
-<a href="#connect-your-ai-agent"><img alt="MCP tools: 85" src="https://img.shields.io/badge/MCP%20tools-85-34d399"></a>
-<a href="docs/geo-autopilot/ARCHITECTURE.md"><img alt="Tests: 2,141 passing" src="https://img.shields.io/badge/tests-2%2C141%20passing-22c55e"></a>
+<a href="#connect-your-ai-agent"><img alt="MCP tools: 97" src="https://img.shields.io/badge/MCP%20tools-97-34d399"></a>
+<a href="docs/geo-autopilot/ARCHITECTURE.md"><img alt="Tests: 2,239 passing" src="https://img.shields.io/badge/tests-2%2C239%20passing-22c55e"></a>
 <a href="docs/SELF_HOSTING_DOCKER.md"><img alt="Self-hosted: Docker" src="https://img.shields.io/badge/self--hosted-Docker-0f172a"></a>
-<a href="docs/geo-autopilot/ROADMAP.md"><img alt="Status: phase 0 done, MVP next" src="https://img.shields.io/badge/status-phase%200%20done%2C%20MVP%20next-f59e0b"></a>
+<a href="docs/geo-autopilot/ROADMAP.md"><img alt="Status: all releases built, first live content run pending" src="https://img.shields.io/badge/status-built%2C%20live%20content%20run%20pending-f59e0b"></a>
 </p>
 
 **geo-autopilot** runs SEO and GEO (generative engine optimization: getting cited in ChatGPT, Gemini, Perplexity, Claude and Google's AI answers) on a schedule, on your own server. It finds the topics where you are missing from search results and AI answers. Then it researches them, writes a cited draft in your brand voice and puts it in your CMS as a draft. It tells you in Slack, waits for your approval, then tracks how the post ranks and whether AI engines start citing you.
@@ -16,12 +16,12 @@ It is a fork of [OpenSEO](https://github.com/every-app/open-seo), the open-sourc
 You bring your own [DataForSEO](https://dataforseo.com) key (pay per call) and an [OpenRouter](https://openrouter.ai) key for writing. No subscription, and your data stays on your server.
 
 > [!IMPORTANT]
-> **Early build.** Phase 0 is shipped and verified: the fork, a free DataForSEO sandbox mode, and proof that schedules run in the Docker edition. The content loop, CMS publishing and Slack alerts are **planned** and marked as such everywhere below. Nothing here writes or publishes content yet. See [ROADMAP](docs/geo-autopilot/ROADMAP.md).
+> **Built, with one step still to prove live.** Everything on the roadmap is built and tested, and the CMS, scheduling, audit and alert paths were run against a real WordPress and the Docker edition. The writing step (live Google research plus a language model) is covered by tests but has not yet written a real post, because that needs a DataForSEO key and an OpenRouter key. Nothing publishes without an owner or admin approving it. See [ROADMAP](docs/geo-autopilot/ROADMAP.md).
 
 ## Contents
 
 - [How it works](#how-it-works)
-- [What is shipped, what is planned](#what-is-shipped-what-is-planned)
+- [What is shipped](#what-is-shipped)
 - [What you get from OpenSEO today](#what-you-get-from-openseo-today)
 - [Quickstart](#quickstart)
 - [Connect your AI agent](#connect-your-ai-agent)
@@ -56,7 +56,7 @@ flowchart LR
     CMS -->|you approve| S["5 Scheduled<br/>in your CMS"]
     CMS -->|you reject| RJ["rejected, with reason"]
     S --> P["6 Published"]
-    P --> T["IndexNow ping<br/>rank tracking<br/>AI visibility tracking"]
+    P --> T["IndexNow ping<br/>rank tracking<br/>AI visibility (topics from<br/>tracked prompts)"]
     T -.->|weekly digest + alerts| pick
 
     style Q fill:#0f172a,stroke:#a78bfa,color:#e2e8f0
@@ -66,23 +66,24 @@ flowchart LR
 
 Every arrow marked "you" is a human decision. The autopilot prepares; an owner or admin approves. Nothing goes live on its own.
 
-## What is shipped, what is planned
+## What is shipped
 
-| Area                                                                                                             | Status       | Where                                                                                                               |
-| ---------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Everything OpenSEO v0.1.33 ships (see next section)                                                              | ✅ inherited | [upstream](https://github.com/every-app/open-seo)                                                                   |
-| `DATAFORSEO_BASE_URL`: route every call to DataForSEO's free sandbox for testing; only DataForSEO hosts accepted | ✅ shipped   | [`core.ts`](src/server/lib/dataforseo/core.ts), [PR #1](https://github.com/divisingh19988-gif/geo-autopilot/pull/1) |
-| Verified: the 5-minute scheduler fires inside the Docker edition                                                 | ✅ verified  | [ARCHITECTURE](docs/geo-autopilot/ARCHITECTURE.md#scheduling)                                                       |
-| Verified: no telemetry leaves a Docker install                                                                   | ✅ verified  | [SAFETY](docs/geo-autopilot/SAFETY.md#what-leaves-your-server)                                                      |
-| Slack alerts: draft ready, autopilot failure; status card with last scheduler tick                               | 📋 MVP       |                                                                                                                     |
-| WordPress connection: drafts, scheduling, capability check                                                       | 📋 MVP       |                                                                                                                     |
-| Content autopilot: pick, research, draft, quality gate, approval, CMS sync                                       | 📋 MVP       |                                                                                                                     |
-| MCP tools for content + `autopilot-setup` and `content-review` agent skills                                      | 📋 MVP       |                                                                                                                     |
-| Own Docker image on GitHub Container Registry                                                                    | 📋 MVP       |                                                                                                                     |
-| Ghost and Webflow connections                                                                                    | 📋 release 2 |                                                                                                                     |
-| Change alerts: rank drops, AI citations lost or gained, lost backlinks, new audit issues                         | 📋 release 2 |                                                                                                                     |
-| Scheduled site audits, backlink monitoring, weekly digest report                                                 | 📋 release 3 |                                                                                                                     |
-| `geo-optimize-page` and `weekly-seo-geo-review` agent skills                                                     | 📋 release 3 |                                                                                                                     |
+| Area                                                                                                 | Status       | How it was checked                                                                      |
+| ---------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------- |
+| Everything OpenSEO v0.1.33 ships (see next section)                                                  | ✅ inherited | upstream's own tests, all passing                                                       |
+| `DATAFORSEO_BASE_URL`: route every call to DataForSEO's free sandbox; only DataForSEO hosts accepted | ✅ shipped   | unit tests                                                                              |
+| Content autopilot: pick a topic, research, brief, draft, quality gate, CMS draft, approval, CMS sync | ✅ built     | unit tests; writing not yet run live (needs your keys)                                  |
+| Quality gate: sourced statistics, link allowlist, copy check, structure, schema, AI-tell phrases     | ✅ shipped   | 17 unit tests                                                                           |
+| WordPress connection with capability readout                                                         | ✅ shipped   | real WordPress: admin keeps schema, author's schema is stripped, edits survive approval |
+| Ghost and Webflow connections                                                                        | ✅ shipped   | unit tests with mocked APIs (no live account yet)                                       |
+| Slack alerts with per-group switches, daily cap, dedupe, dead-webhook handling                       | ✅ shipped   | unit tests (no live webhook yet)                                                        |
+| Change alerts: rank drops, AI citations lost or gained, new competitors, backlinks, audit issues     | ✅ shipped   | unit tests                                                                              |
+| Scheduled site audits                                                                                | ✅ shipped   | Docker: the scheduler started and finished a real audit                                 |
+| Weekly backlink monitoring                                                                           | ✅ shipped   | Docker: fails with a clear alert when DataForSEO isn't set up                           |
+| Weekly digest report, DataForSEO balance check                                                       | ✅ shipped   | unit tests                                                                              |
+| Autopilot page (status, review queue, settings, CMS, Slack, scheduled checks)                        | ✅ shipped   | headless browser against the dev server                                                 |
+| 12 MCP tools, 4 agent skills, plugin pointed at your own server                                      | ✅ shipped   | Docker: all 12 tools listed and driven over MCP                                         |
+| Own Docker image                                                                                     | ✅ shipped   | built locally; migrations applied to an existing install                                |
 
 ## What you get from OpenSEO today
 
@@ -116,8 +117,15 @@ docker compose up -d --build
 
 Open <http://localhost:3001>. The first visitor creates the admin account. Full guide, including HTTPS, backups and upgrades: [SELF_HOSTING_DOCKER](docs/SELF_HOSTING_DOCKER.md).
 
-> [!NOTE]
-> Phase 0 was verified on upstream's published image, which runs the same runtime. Building the fork's own image is checked in the MVP release, when the fork's image is published.
+Optional settings for the autopilot (all in `deploy/standalone/.env`):
+
+| Variable                  | What it does                                                                                                    |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `OPENROUTER_API_KEY`      | Needed for writing drafts.                                                                                      |
+| `CONTENT_MODEL`           | The model that writes drafts; defaults to `OPENROUTER_MODEL`. A strong model is worth it here.                  |
+| `CONTENT_PRICE_PER_MTOK`  | Price per million tokens, needed only if `OPENROUTER_BASE_URL` points at an endpoint that doesn't report costs. |
+| `AUTOPILOT_DISABLED`      | `1` stops every autopilot job on the install.                                                                   |
+| `CMS_ALLOW_PRIVATE_HOSTS` | `1` only if your CMS sits on a private network you trust.                                                       |
 
 ## Connect your AI agent
 
@@ -127,11 +135,11 @@ The app exposes an MCP server at `/mcp`, so Claude Code, Codex, Cursor or ChatGP
 claude mcp add --transport http geo-autopilot http://localhost:3001/mcp
 ```
 
-Then ask: _"List my geo-autopilot projects."_ Sign in when prompted, or create an API key under Settings and pass it as `Authorization: Bearer oseo_...` for clients that can't sign in. The planned `autopilot-setup` skill will walk an agent through connecting Slack and your CMS and setting a posting cadence, with costs shown first.
+Then ask: _"List my geo-autopilot projects."_ Sign in when prompted, or create an API key under Settings and pass it as `Authorization: Bearer oseo_...` for clients that can't sign in. The `autopilot-setup` skill walks an agent through connecting Slack and your CMS and setting a posting cadence, with costs shown first.
 
 ## The review queue
 
-<p align="center"><img src="assets/geo-autopilot/review-card.svg" alt="Design illustration of the planned review card: why the keyword was picked and its sources on the left, quality gate results in the middle, the WordPress draft with approve, edit and reject on the right" width="100%"></p>
+<p align="center"><img src="assets/geo-autopilot/review-card.svg" alt="Design illustration of the review card: why the keyword was picked and its sources on the left, quality gate results in the middle, the WordPress draft with approve, edit and reject on the right" width="100%"></p>
 
 Every draft arrives with the reason it was picked, the sources it used, and the result of every quality check. You edit in your own CMS, so your edits are kept. Approving only sets the publish slot.
 
@@ -175,7 +183,7 @@ flowchart TB
     subgraph RT["runtime (celld: Workers code on your machine)"]
         APP["app<br/>UI, API, MCP server"]
         CRON["scheduler<br/>every 5 min + daily"]
-        WF["durable workflows<br/>rank, AI visibility, audits,<br/>content (planned)"]
+        WF["durable workflows<br/>rank, AI visibility, audits,<br/>content"]
         CRON --> WF
         APP --> WF
     end
@@ -185,8 +193,8 @@ flowchart TB
 
     WF -->|your key| DFS["DataForSEO"]
     WF -->|your key| OR["OpenRouter LLM"]
-    WF -.->|planned| CMS["WordPress / Ghost / Webflow"]
-    WF -.->|planned| SL["Slack"]
+    WF --> CMS["WordPress / Ghost / Webflow"]
+    WF --> SL["Slack"]
     WF --> IX["IndexNow"]
 ```
 
@@ -194,7 +202,7 @@ More in [ARCHITECTURE](docs/geo-autopilot/ARCHITECTURE.md).
 
 ## Data model
 
-New tables the autopilot adds (planned). Each sits beside OpenSEO's own tables and is scoped to a project.
+New tables the autopilot adds. Each sits beside OpenSEO's own tables and is scoped to a project.
 
 ```mermaid
 erDiagram
@@ -241,10 +249,10 @@ erDiagram
 | ---------------------------------------- | ------------- | ------------ | ---------------- | --------------- |
 | Keyword, rank, backlink, audit data      | ✅            | ✅           | ✅               | ❌              |
 | AI answer visibility tracking            | ✅            | ✅           | add-on           | rarely          |
-| Writes drafts into your CMS              | 📋 planned    | ❌           | ❌               | ✅              |
-| Every statistic tied to a source it read | 📋 planned    | ❌           | ❌               | varies          |
-| Picks topics from your own gaps          | 📋 planned    | ❌           | manual           | manual          |
-| Tracks each post after publishing        | 📋 planned    | manual       | manual           | ❌              |
+| Writes drafts into your CMS              | ✅            | ❌           | ❌               | ✅              |
+| Every statistic tied to a source it read | ✅            | ❌           | ❌               | varies          |
+| Picks topics from your own gaps          | ✅            | ❌           | manual           | manual          |
+| Tracks each post after publishing        | ✅            | manual       | manual           | ❌              |
 | Self-hosted, your data stays with you    | ✅            | ✅           | ❌               | ❌              |
 | Pricing                                  | pay per call  | pay per call | subscription     | subscription    |
 

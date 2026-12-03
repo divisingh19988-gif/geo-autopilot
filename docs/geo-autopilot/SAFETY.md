@@ -3,7 +3,7 @@
 Content that publishes itself can damage a brand quickly: an invented statistic, a link to a spam site, a paragraph lifted from a competitor, ten thin posts on the same topic. geo-autopilot is designed so none of those reach your site without a person seeing them first, and most never reach your CMS at all.
 
 > [!NOTE]
-> The quality gate, approvals and spend caps described here are **planned for the MVP**. The sections on what leaves your server and on the DataForSEO host allowlist describe behaviour that ships today.
+> Everything here ships. The CMS behaviour (capability readout, schema stripping for authors, edits surviving approval) was checked against a real WordPress. The writing step has not yet run against a live model.
 
 ## The quality gate
 
@@ -80,25 +80,25 @@ Google's spam policies target mass-produced pages made mainly to rank. The defau
 
 - CMS credentials and Slack webhook URLs are stored encrypted with the install's `BETTER_AUTH_SECRET`, which the Docker edition generates on first start.
 - They are never sent back to the browser.
-- CMS addresses are screened against private and internal network addresses, and redirects are checked at each hop.
+- CMS addresses are screened against private and internal network addresses (DNS included) on every request, and a CMS that redirects is refused rather than followed. The crawl gateway only relays reads, so CMS writes go out directly; only an owner or admin can set a CMS address. Set `CMS_ALLOW_PRIVATE_HOSTS=1` only for a CMS on a private network you trust.
 - Slack webhooks must be on `https://hooks.slack.com/`.
 
 ## What leaves your server
 
-| Goes to                                          | What                                 | When                       |
-| ------------------------------------------------ | ------------------------------------ | -------------------------- |
-| DataForSEO (your key)                            | Keywords, domains, prompts           | Research, tracking, audits |
-| OpenRouter or your own model endpoint (your key) | Brand context, research text, drafts | Writing (planned)          |
-| Your CMS                                         | Drafts                               | Planned                    |
-| Slack                                            | Alert text                           | Planned                    |
-| IndexNow                                         | URLs of published posts              | After publishing           |
-| OpenSEO's telemetry                              | **Nothing** from the Docker edition  | Never                      |
+| Goes to                                          | What                                 | When                         |
+| ------------------------------------------------ | ------------------------------------ | ---------------------------- |
+| DataForSEO (your key)                            | Keywords, domains, prompts           | Research, tracking, audits   |
+| OpenRouter or your own model endpoint (your key) | Brand context, research text, drafts | Writing                      |
+| Your CMS                                         | Drafts                               | When a draft passes the gate |
+| Slack                                            | Alert text                           | When a project has a channel |
+| IndexNow                                         | URLs of published posts              | After publishing             |
+| OpenSEO's telemetry                              | **Nothing** from the Docker edition  | Never                        |
 
 **Telemetry, verified in Phase 0:** upstream OpenSEO sends anonymous usage counts from self-hosted installs by default. The Docker edition switches this off in its runtime setup (`OPENSEO_TELEMETRY_DISABLED` and `DO_NOT_TRACK` are fixed, and `.env` can't override them). A live check of the runtime's open connections showed only its own storage container.
 
 If you run this for an employer, check with them before sending their brand context and research to a third-party model. You can point `OPENROUTER_BASE_URL` at a company-approved gateway instead.
 
-## DataForSEO host allowlist (shipped)
+## DataForSEO host allowlist
 
 `DATAFORSEO_BASE_URL` accepts only `https://api.dataforseo.com` and `https://sandbox.dataforseo.com`. Any other value is refused before a request is made, so a typo can't send your API key to another host.
 

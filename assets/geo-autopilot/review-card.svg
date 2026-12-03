@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-labelledby="t d">
   <title id="t">geo-autopilot draft review card (design illustration)</title>
-  <desc id="d">Design illustration of the planned review card. Left: the keyword and why it was picked, with research sources. Middle: quality gate results. Right: the draft, its publish slot, and approve, edit and reject buttons. All values are examples.</desc>
+  <desc id="d">Design illustration of the review card. Left: the keyword and why it was picked, with research sources. Middle: quality gate results. Right: the draft, its publish slot, and approve, edit and reject buttons. All values are examples.</desc>
   <rect width="1280" height="520" rx="16" fill="#0b1020"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="40" y="52" font-size="22" font-weight="700" fill="#f8fafc">Content queue: one draft waiting for you</text>
     <rect x="1010" y="30" width="230" height="30" rx="15" fill="#3b2a12" stroke="#f59e0b"/>
-    <text x="1125" y="50" font-size="13" fill="#fcd34d" text-anchor="middle">design illustration, planned</text>
+    <text x="1125" y="50" font-size="13" fill="#fcd34d" text-anchor="middle">design illustration</text>
 
     <!-- left: why this post -->
     <rect x="40" y="80" width="380" height="400" rx="12" fill="#111a33" stroke="#334155"/>

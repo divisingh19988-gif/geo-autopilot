@@ -362,7 +362,18 @@ export function registerOpenSeoTools(
   register(listReportTemplatesTool);
   register(saveReportTemplateTool);
   register(deleteReportTemplateTool);
-  // geo-autopilot
+}
+
+/**
+ * geo-autopilot's tools. Served on this app's own MCP endpoint only: the
+ * Every App gateway keeps upstream's catalog, and the autopilot doesn't run
+ * in gateway or hosted mode anyway.
+ */
+export function registerAutopilotTools(
+  register: <Input extends ToolSchema>(
+    tool: OpenSeoToolDefinition<Input>,
+  ) => void,
+) {
   register(getAutopilotStatusTool);
   register(setContentAutopilotTool);
   register(listContentItemsTool);
@@ -428,6 +439,7 @@ export function createOpenSeoMcpServer(
   }
 
   registerOpenSeoTools(register);
+  registerAutopilotTools(register);
 
   return server;
 }

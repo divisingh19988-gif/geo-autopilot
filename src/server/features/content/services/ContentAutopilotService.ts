@@ -179,7 +179,7 @@ async function saveSettings(scope: Scope, input: AutopilotSettingsInput) {
       });
       throw new AppError(
         "VALIDATION_ERROR",
-        `Before the autopilot can write: ${missing.map((check) => check.label.toLowerCase()).join("; ")}.`,
+        `Before the autopilot can write: ${missing.map((check) => check.label).join("; ")}.`,
       );
     }
   }

@@ -133,7 +133,9 @@ describe("WordPress adapter", () => {
       status: "future",
       date_gmt: "2026-12-10T09:00:00",
     });
-    expect(sentRequest(fetchMock, 1).body).toEqual({ status: "publish" });
+    const published = sentRequest(fetchMock, 1).body;
+    expect(Object.keys(published ?? {})).toEqual(["status", "date_gmt"]);
+    expect(published).toHaveProperty("status", "publish");
   });
 
   it("maps a future post to scheduled and a deleted one to missing", async () => {

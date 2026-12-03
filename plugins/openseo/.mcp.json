@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "openseo": {
+    "geo-autopilot": {
       "type": "http",
-      "url": "https://app.openseo.so/mcp"
+      "url": "http://localhost:3001/mcp"
     }
   }
 }

@@ -50,6 +50,10 @@ const config = JSON.parse(await readFile(`${root}/app/wrangler.json`, "utf8"));
 const allowed = [
   "DATAFORSEO_API_KEY",
   "DATAFORSEO_BASE_URL",
+  "CONTENT_MODEL",
+  "CONTENT_PRICE_PER_MTOK",
+  "AUTOPILOT_DISABLED",
+  "CMS_ALLOW_PRIVATE_HOSTS",
   "TREG_API_TOKEN",
   "CONTEXT_API_KEY",
   "OPENROUTER_API_KEY",

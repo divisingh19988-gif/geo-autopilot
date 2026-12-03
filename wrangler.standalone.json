@@ -23,6 +23,11 @@
       "binding": "LOCAL_RANK_WORKFLOW",
       "name": "local-rank-workflow",
       "class_name": "LocalRankWorkflow"
+    },
+    {
+      "binding": "CONTENT_WORKFLOW",
+      "name": "content-workflow",
+      "class_name": "ContentWorkflow"
     }
   ],
   "durable_objects": {

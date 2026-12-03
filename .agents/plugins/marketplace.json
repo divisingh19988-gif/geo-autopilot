@@ -1,15 +1,15 @@
 {
-  "name": "openseo",
+  "name": "geo-autopilot",
   "owner": {
-    "name": "OpenSEO",
-    "url": "https://openseo.so"
+    "name": "geo-autopilot",
+    "url": "https://github.com/divisingh19988-gif/geo-autopilot"
   },
-  "description": "OpenSEO's official Codex plugin marketplace.",
+  "description": "geo-autopilot plugin marketplace (an independent fork of OpenSEO).",
   "plugins": [
     {
-      "name": "openseo",
+      "name": "geo-autopilot",
       "source": "./plugins/openseo",
-      "description": "Without good data, your agent gives generic advice. Keyword research, competitor research, backlinks, and site audits. All for $10/month.",
+      "description": "SEO and GEO data plus a content autopilot for your self-hosted geo-autopilot. Point .mcp.json at your own server.",
       "category": "Productivity"
     }
   ]

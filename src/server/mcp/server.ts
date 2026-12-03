@@ -100,6 +100,20 @@ import {
   listReportsTool,
   saveReportTool,
 } from "@/server/mcp/tools/report-tools";
+import {
+  approveContentItemTool,
+  getAutopilotStatusTool,
+  getContentItemTool,
+  listContentItemsTool,
+  rejectContentItemTool,
+  setContentAutopilotTool,
+} from "@/server/mcp/tools/content-autopilot-tools";
+import {
+  connectCmsTool,
+  getChangeFeedTool,
+  getCmsConnectionTool,
+  setAlertChannelTool,
+} from "@/server/mcp/tools/autopilot-setup-tools";
 import { setReportSharingTool } from "@/server/mcp/tools/report-sharing-tools";
 import {
   deleteReportTemplateTool,
@@ -346,6 +360,28 @@ export function registerOpenSeoTools(
   register(deleteReportTemplateTool);
 }
 
+/**
+ * geo-autopilot's tools. Served on this app's own MCP endpoint only: the
+ * Every App gateway keeps upstream's catalog, and the autopilot doesn't run
+ * in gateway or hosted mode anyway.
+ */
+export function registerAutopilotTools(
+  register: <Input extends ToolSchema>(
+    tool: OpenSeoToolDefinition<Input>,
+  ) => void,
+) {
+  register(getAutopilotStatusTool);
+  register(setContentAutopilotTool);
+  register(listContentItemsTool);
+  register(getContentItemTool);
+  register(approveContentItemTool);
+  register(rejectContentItemTool);
+  register(connectCmsTool);
+  register(getCmsConnectionTool);
+  register(setAlertChannelTool);
+  register(getChangeFeedTool);
+}
+
 export function createOpenSeoMcpServer(
   authProps: McpProps,
   supportsApps = false,
@@ -397,6 +433,7 @@ export function createOpenSeoMcpServer(
   }
 
   registerOpenSeoTools(register);
+  registerAutopilotTools(register);
 
   return server;
 }

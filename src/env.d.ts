@@ -118,6 +118,12 @@ declare namespace Cloudflare {
     // Optional: https://sandbox.dataforseo.com sends every call to DataForSEO's
     // free sandbox (canned data, no charge). Only DataForSEO hosts are accepted.
     DATAFORSEO_BASE_URL?: string;
+    // geo-autopilot settings (all optional).
+    CONTENT_MODEL?: string;
+    CONTENT_PRICE_PER_MTOK?: string;
+    AUTOPILOT_DISABLED?: string;
+    CMS_ALLOW_PRIVATE_HOSTS?: string;
+    CONTENT_WORKFLOW: Workflow<{ projectId: string; organizationId: string }>;
     LOCAL_RANK_WORKFLOW: Workflow<
       Parameters<
         // oxlint-disable-next-line typescript-eslint/consistent-type-imports -- preserve ambient Env augmentation

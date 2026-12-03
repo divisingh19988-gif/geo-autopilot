@@ -131,7 +131,7 @@ describe("turning the autopilot on", () => {
   it("refuses and stays off until the project is ready", async () => {
     await expect(
       ContentAutopilotService.saveSettings(scope, { enabled: true }),
-    ).rejects.toThrow(/writing preferences/);
+    ).rejects.toThrow(/Writing preferences/);
     expect(mocks.upsertSettings).toHaveBeenLastCalledWith({
       ...scope,
       settings: { enabled: false, nextRunAt: null },

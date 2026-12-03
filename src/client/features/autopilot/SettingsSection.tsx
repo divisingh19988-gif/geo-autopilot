@@ -8,7 +8,7 @@ import { Btn, Seg, Switch } from "@/client/components/optic";
 import { Row, Section } from "@/client/features/settings/optic/layout";
 import { getFieldError } from "@/client/lib/forms";
 import { saveAutopilotSettings } from "@/serverFunctions/autopilot";
-import { useRefreshAutopilot, type AutopilotOverview } from "./queries";
+import { unwrap, useRefreshAutopilot, type AutopilotOverview } from "./queries";
 
 function isTimeZone(value: string) {
   try {
@@ -108,7 +108,7 @@ export function SettingsSection({
           authorName: values.authorName.trim() || null,
           authorBio: values.authorBio.trim() || null,
         },
-      }),
+      }).then(unwrap),
     onSuccess: () => toast.success("Settings saved"),
     onSettled: () => void refresh(),
   });

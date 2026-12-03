@@ -29,6 +29,7 @@ import { safeHttpUrl } from "@/shared/safe-url";
 import { approveContentItem } from "@/serverFunctions/autopilot";
 import { RejectDialog } from "./RejectDialog";
 import {
+  unwrap,
   contentQueueOptions,
   formatWhen,
   usd,
@@ -72,7 +73,7 @@ export function ReviewQueue({
 
   const approveMutation = useMutation({
     mutationFn: (itemId: string) =>
-      approveContentItem({ data: { projectId, itemId } }),
+      approveContentItem({ data: { projectId, itemId } }).then(unwrap),
     onSuccess: ({ scheduledFor }) =>
       toast.success("Approved", {
         description: `It goes live ${formatWhen(scheduledFor)}.`,

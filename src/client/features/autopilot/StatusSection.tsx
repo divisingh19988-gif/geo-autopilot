@@ -18,6 +18,7 @@ import {
   saveAutopilotSettings,
 } from "@/serverFunctions/autopilot";
 import {
+  unwrap,
   formatWhen,
   timeAgo,
   usd,
@@ -52,7 +53,7 @@ export function StatusSection({
 
   const saveMutation = useMutation({
     mutationFn: (change: Change) =>
-      saveAutopilotSettings({ data: { projectId, ...change } }),
+      saveAutopilotSettings({ data: { projectId, ...change } }).then(unwrap),
     onSuccess: (_result, change) => toast.success(changeMessage(change)),
     onError: (error, change) => {
       // The server sends only an error code, so name the open checks here.
@@ -70,7 +71,7 @@ export function StatusSection({
   });
 
   const runMutation = useMutation({
-    mutationFn: () => runAutopilotNow({ data: { projectId } }),
+    mutationFn: () => runAutopilotNow({ data: { projectId } }).then(unwrap),
     onSuccess: () =>
       toast.success("Writing one draft now", {
         description:

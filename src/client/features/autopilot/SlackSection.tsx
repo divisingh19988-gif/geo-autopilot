@@ -19,7 +19,7 @@ import {
   saveSlackChannel,
   updateAlertSettings,
 } from "@/serverFunctions/autopilot";
-import { useRefreshAutopilot, type AutopilotOverview } from "./queries";
+import { unwrap, useRefreshAutopilot, type AutopilotOverview } from "./queries";
 
 type Channel = NonNullable<AutopilotOverview["slack"]>;
 
@@ -328,7 +328,7 @@ function WebhookDialog({
   const refresh = useRefreshAutopilot(projectId);
   const saveMutation = useMutation({
     mutationFn: (webhookUrl: string) =>
-      saveSlackChannel({ data: { projectId, webhookUrl } }),
+      saveSlackChannel({ data: { projectId, webhookUrl } }).then(unwrap),
     onSuccess: () => {
       toast.success("Slack connected", {
         description: "We sent a test message to the channel.",

@@ -6,7 +6,7 @@ import { useAppForm } from "@/client/components/form/useAppForm";
 import { Btn, GlassDialog, Seg } from "@/client/components/optic";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
 import { connectCms } from "@/serverFunctions/autopilot";
-import { useRefreshAutopilot } from "./queries";
+import { unwrap, useRefreshAutopilot } from "./queries";
 
 type Provider = "wordpress" | "ghost" | "webflow";
 
@@ -113,7 +113,9 @@ export function ConnectCmsDialog({
   const refresh = useRefreshAutopilot(projectId);
   const connectMutation = useMutation({
     mutationFn: (values: Values) =>
-      connectCms({ data: { projectId, connection: toConnection(values) } }),
+      connectCms({
+        data: { projectId, connection: toConnection(values) },
+      }).then(unwrap),
     onSuccess: () => {
       toast.success("CMS connected");
       onClose();

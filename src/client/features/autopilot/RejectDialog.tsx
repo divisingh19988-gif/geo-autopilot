@@ -5,7 +5,7 @@ import { z } from "zod";
 import { useAppForm } from "@/client/components/form/useAppForm";
 import { Btn, GlassDialog } from "@/client/components/optic";
 import { rejectContentItem } from "@/serverFunctions/autopilot";
-import { useRefreshAutopilot, type ContentQueueItem } from "./queries";
+import { unwrap, useRefreshAutopilot, type ContentQueueItem } from "./queries";
 
 const rejectSchema = z.object({
   reason: z
@@ -28,7 +28,9 @@ export function RejectDialog({
   const refresh = useRefreshAutopilot(projectId);
   const rejectMutation = useMutation({
     mutationFn: (reason: string) =>
-      rejectContentItem({ data: { projectId, itemId: item.id, reason } }),
+      rejectContentItem({
+        data: { projectId, itemId: item.id, reason },
+      }).then(unwrap),
     onSuccess: () => {
       toast.success("Draft rejected", {
         description: "It stays in your CMS as a draft, for reference.",

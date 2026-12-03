@@ -65,3 +65,16 @@ export function formatWhen(value: string): string {
 export function usd(value: number): string {
   return `$${value.toFixed(2)}`;
 }
+
+/**
+ * Autopilot actions return expected failures (a draft that changed, a CMS
+ * that refused) as values, because the server sends thrown errors to the
+ * browser as bare codes. This turns them back into errors whose message the
+ * page's toasts can show.
+ */
+export function unwrap<T>(
+  outcome: { ok: true; value: T } | { ok: false; error: string },
+): T {
+  if (!outcome.ok) throw new Error(outcome.error);
+  return outcome.value;
+}

@@ -223,7 +223,12 @@ export function createWordPressAdapter(
     async publish(postId) {
       await request(postPath(postId), postSchema, {
         method: "POST",
-        body: { status: "publish" },
+        // WordPress keeps a post dated in the future scheduled even when told
+        // to publish, so publishing now also moves its date to now.
+        body: {
+          status: "publish",
+          date_gmt: new Date().toISOString().slice(0, 19),
+        },
       });
     },
 

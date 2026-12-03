@@ -108,7 +108,14 @@ cd geo-autopilot/deploy/standalone
 cp .env.example .env
 ```
 
-In `.env`, set `STORAGE_SECRET_KEY` to a long random value (`openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. For a free test run with canned data, also set `DATAFORSEO_BASE_URL=https://sandbox.dataforseo.com`. Then build from this checkout and start:
+In `.env`, set `STORAGE_SECRET_KEY` to a long random value (`openssl rand -hex 32`) and `DATAFORSEO_API_KEY` to your key. For a free test run with canned data, also set `DATAFORSEO_BASE_URL=https://sandbox.dataforseo.com`. Then start it from the published image:
+
+```bash
+export OPENSEO_IMAGE=ghcr.io/divisingh19988-gif/geo-autopilot-standalone:latest
+docker compose up -d
+```
+
+Or build from this checkout instead:
 
 ```bash
 export COMPOSE_FILE=compose.yaml:compose.build.yaml

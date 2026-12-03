@@ -18,6 +18,7 @@ const skills = [
   "competitive-landscape",
   "competitor-analysis",
   "content-review",
+  "geo-optimize-page",
   "keyword-clustering",
   "keyword-research",
   "link-prospecting",
@@ -26,6 +27,7 @@ const skills = [
   "seo-coach",
   "seo-project-setup",
   "seo-report",
+  "weekly-seo-geo-review",
 ];
 
 // Wipe and rebuild so a skill removed from the list above doesn't leave a

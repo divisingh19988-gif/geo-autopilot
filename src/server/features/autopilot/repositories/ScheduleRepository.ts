@@ -10,7 +10,6 @@ import {
 import { AuditStatus } from "@/shared/audit-status";
 
 export type AuditScheduleRow = typeof auditSchedules.$inferSelect;
-export type BacklinkMonitorRow = typeof backlinkMonitors.$inferSelect;
 
 const now = () => new Date().toISOString();
 
